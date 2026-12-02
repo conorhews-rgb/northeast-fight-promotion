@@ -3,9 +3,11 @@
 
 The house layout from the Kim vs Cetoute flyer. Top: NFP 2, date, venue, with
 the hotel's towers between the fighters. Fighters stand either side of a green
-VS and fade out at the waist. Under them the bout line, then each name at the
-sides with the weight and glove size between them (a title fight puts the belt
-there instead). The sponsor row closes it, as on every NFP poster. "NFP 2" is
+VS and fade out at the waist. Under them one bout section, the bout line with
+the weight and glove size beneath it, then each fighter's name, gym and ticket
+code side by side near the middle. A title fight (title=True) drops the detail
+line, puts the NFP belt in the middle of that block and moves the names out to
+the sides, as on the Kim vs Cetoute flyer. The sponsor row closes it, as on every NFP poster. "NFP 2" is
 Arial Black to match the logo; all other lettering is Versa Versa
 (~/Library/Fonts/Versa-Versa.otf).
 
@@ -13,9 +15,9 @@ Fighter cutouts are transparent WebPs in assets/img/poster-src/. Each entry
 gives the eye line and face centre in the cutout's own pixels and a scale, so
 both faces land the same size on the same line.
 
-Run from the repo root:
-    python3 tools/make-fight-flyer.py OUT.png            1080x1350 feed
-    python3 tools/make-fight-flyer.py --story OUT.png    1080x1920 story
+Run from the repo root, naming the fight from FIGHTS:
+    python3 tools/make-fight-flyer.py --fight=macneil-villeges OUT.png            1080x1350 feed
+    python3 tools/make-fight-flyer.py --fight=macneil-villeges --story OUT.png    1080x1920 story
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -24,6 +26,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance, ImageCho
 from sponsor_row import sponsor_row
 
 STORY = "--story" in sys.argv
+FIGHT = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--fight=")), "macneil-villeges")
 out = [a for a in sys.argv[1:] if not a.startswith("--")][0]
 SRC = "assets/img/poster-src/"
 W, H = 1080, 1920 if STORY else 1350
@@ -31,15 +34,36 @@ VERSA = os.path.expanduser("~/Library/Fonts/Versa-Versa.otf")
 ARIAL_BLACK = "/System/Library/Fonts/Supplemental/Arial Black.ttf"
 def versa(px): return ImageFont.truetype(VERSA, int(px))
 
-# ---------------------------------------------------------------- the fight
-BOUT = ("PROFESSIONAL ", "KICKBOXING")                  # white run, green run
-MID = ("135 LBS", "4 OZ GLOVES")                        # between the names, where a title fight has the belt
-FIGHTERS = [  # left, right. eye / cx are in the cutout's pixels; scale sets eye-to-chin near 102 px on the feed
-    dict(first="LIAM", last="MACNEIL", gym="KTA NASHUA", code="MACNEIL", img="nfp2-liam-macneil.webp",
-         eye=261.5, cx=458, scale=0.52, contrast=1.06, bright=0.97, sat=0.96, tint=(1.0, 1.0, 1.0)),
-    dict(first="JOSH", last="VILLEGES", gym="RECON MMA", code="VILLEGES", img="nfp2-josh-villeges.webp",
-         eye=336, cx=464, scale=0.44, contrast=1.10, bright=0.92, sat=0.84, tint=(0.97, 1.0, 1.05)),   # phone flash, cooled to match
-]
+# ---------------------------------------------------------------- the fights
+# bout: white run, green run. detail: second line of the bout section, split by a green bar.
+# Fighters left, right. eye / cx are the eye line and face centre in the cutout's pixels (Vision face
+# landmarks); scale puts sqrt(eye-to-mouth x pupil distance) near 56 px on the feed, so faces match.
+# Optional: dx = (feed, story) nudge, story_k = story enlargement instead of K, for wide stances.
+# Left is the red corner, right the blue, as on the NFP 2 fight sheet.
+FIGHTS = {
+    "macneil-villeges": dict(bout=("PROFESSIONAL ", "KICKBOXING"), detail=("135 LBS", "4 OZ GLOVES"), fighters=[
+        dict(first="LIAM", last="MACNEIL", gym="KTA NASHUA", code="MACNEIL", img="nfp2-liam-macneil.webp",
+             eye=261.5, cx=458, scale=0.52, contrast=1.06, bright=0.97, sat=0.96, tint=(1.0, 1.0, 1.0)),
+        dict(first="JOSH", last="VILLEGES", gym="RECON MMA", code="VILLEGES", img="nfp2-josh-villeges.webp",
+             eye=336, cx=464, scale=0.44, contrast=1.10, bright=0.92, sat=0.84, tint=(0.97, 1.0, 1.05)),   # phone flash, cooled to match
+    ]),
+    "graves-bourque": dict(bout=("AMATEUR ", "MMA"), detail=("145 LBS",), fighters=[
+        dict(first="JUSTIN", last="GRAVES", gym="MONGOOSE TRAINING ACADEMY", code="GRAVES", img="nfp2-justin-graves.webp",
+             eye=115.0, cx=305.6, scale=0.82, contrast=1.04, bright=0.94, sat=0.86, tint=(0.98, 1.0, 1.03),
+             dx=(-4, -4), story_k=1.0),          # fists out wide: kept clear of the frame edge and the VS
+        dict(first="TYLER", last="BOURQUE", gym="GATE CITY MMA", code="BOURQUE", img="nfp2-tyler-bourque.webp",
+             eye=147.0, cx=245.5, scale=0.76, contrast=1.08, bright=0.95, sat=0.90, tint=(1.0, 1.0, 1.02),
+             story_k=1.0),                      # matches Graves in the story
+    ]),
+    "skelli-movessian": dict(title=True, bout=("NFP 155 LB MMA ", "CHAMPIONSHIP"), detail=(), fighters=[
+        dict(first="RONALD", last="SKELLI", gym="TEAM LINK HOOKSETT", code="SKELLI", img="nfp2-ronald-skelli.webp",
+             eye=151.3, cx=256.0, scale=0.705, contrast=1.04, bright=0.95, sat=0.88, tint=(0.97, 1.0, 1.04)),   # red pads warm him: cooled
+        dict(first="JOE", last="MOVESSIAN", gym="ZICHELLE MMA", code="MOVESSIAN", img="nfp2-joe-movessian.webp",
+             eye=227.2, cx=275.9, scale=0.648, contrast=1.06, bright=0.95, sat=0.92, tint=(1.0, 1.0, 1.0)),
+    ]),
+}
+BOUT, DETAIL, FIGHTERS = FIGHTS[FIGHT]["bout"], FIGHTS[FIGHT]["detail"], FIGHTS[FIGHT]["fighters"]
+TITLE = FIGHTS[FIGHT].get("title", False)
 
 # ---------------------------------------------------------------- layout
 if STORY:
@@ -47,7 +71,7 @@ if STORY:
     DATE_Y, VENUE_Y, T = 470, 512, 1.1 # T scales the lettering
     EYE_Y, K, FIGHTER_CX = 716, 1.06, (256, 810)
     FADE0, FADE1 = 1160, 1286          # fighters dissolve at the waist
-    VS_Y, BOUT_Y, MID_CY, NAME_CX = 1118, 1334, 1490, 160
+    VS_Y, BOUT_Y, DETAIL_Y, NAMES_CY, NAME_CX = 1118, 1338, 1394, 1524, 296
     HOTEL_S, HOTEL_TOWER_Y, HOTEL_FADE0, HOTEL_FADE1 = 0.95, 520, 860, 1160
     LOGO_CY = 1712                     # sponsor row ends at y 1764, above the reply bar
     HAZE_CY, GLOW_CY, DARK_Y, BEAM_H = 420, 1520, 1300, 1300
@@ -56,11 +80,15 @@ else:
     DATE_Y, VENUE_Y, T = 196, 232, 1.0
     EYE_Y, K, FIGHTER_CX = 370, 1.0, (262, 800)
     FADE0, FADE1 = 805, 925
-    VS_Y, BOUT_Y, MID_CY, NAME_CX = 712, 920, 1062, 162
+    VS_Y, BOUT_Y, DETAIL_Y, NAMES_CY, NAME_CX = 712, 924, 974, 1092, 300
     HOTEL_S, HOTEL_TOWER_Y, HOTEL_FADE0, HOTEL_FADE1 = 0.85, 236, 500, 740
     LOGO_CY = 1264
     HAZE_CY, GLOW_CY, DARK_Y, BEAM_H = 130, 1090, 900, 900
-NAME_W = 256                           # last names shrink to fit this
+NAME_W = 330                           # last names shrink to fit this
+if TITLE:                              # Kim vs Cetoute values: names out wide, belt centred between them
+    if STORY: BOUT_Y, BELT_W, BELT_CY, NAMES_CY, NAME_CX = 1334, 520, 1490, 1490, 156
+    else:     BOUT_Y, BELT_W, BELT_CY, NAMES_CY, NAME_CX = 920, 500, 1062, 1062, 160
+    NAME_W = 236                       # longest line of each name block; with the belt above it clears by ~10 px
 
 
 # ---------------------------------------------------------------- helpers
@@ -179,7 +207,8 @@ img = img_of(base).convert("RGBA")
 fade = np.clip((FADE1 - ys) / (FADE1 - FADE0), 0, 1) ** 1.3
 for f, cx in zip(FIGHTERS, FIGHTER_CX):
     cut = Image.open(SRC + f["img"]).convert("RGBA")
-    s = f["scale"] * K
+    s = f["scale"] * (f.get("story_k", K) if STORY else K)
+    cx += f.get("dx", (0, 0))[1 if STORY else 0]
     cut = cut.resize((round(cut.width * s), round(cut.height * s)), Image.LANCZOS)
     rgb = ImageEnhance.Color(cut.convert("RGB")).enhance(f["sat"])
     rgb = Image.merge("RGB", [c.point(lambda v, m=m: min(255, int(v * m))) for c, m in zip(rgb.split(), f["tint"])])
@@ -217,26 +246,38 @@ put_text(img, [("SHERATON HOTEL  |  NASHUA, NH", versa(28 * T), SOFT)], W / 2, V
 
 # ---------------------------------------------------------------- VS, bout line, names
 put_text(img, [("VS", versa(64 * T), GREEN)], W / 2, VS_Y, halo=True)
-put_text(img, [(BOUT[0], versa(40 * T), WHITE), (BOUT[1], versa(40 * T), GREEN)], W / 2, BOUT_Y, halo=True)
+f_bout = fit("".join(BOUT), round(56 * T), W - 160)     # long bout lines, like a title fight's, shrink to fit
+put_text(img, [(BOUT[0], f_bout, WHITE), (BOUT[1], f_bout, GREEN)], W / 2, BOUT_Y, halo=True)
 
-f_first, f_gym, f_code = versa(36 * T), versa(27 * T), versa(26 * T)
+if DETAIL:
+    f_det = versa(38 * T)
+    runs = []
+    for i, d in enumerate(DETAIL):                      # one or more facts, split by green bars
+        if i: runs.append(("  |  ", f_det, GREEN))
+        runs.append((d, f_det, WHITE))
+    put_text(img, runs, W / 2, DETAIL_Y, deep=False, halo=True)
+
+if TITLE:                                               # the belt, with a soft green glow and a drop shadow
+    belt = Image.open(SRC + "nfp-belt.webp").convert("RGBA")
+    belt = belt.resize((round(BELT_W), round(BELT_W * belt.height / belt.width)), Image.LANCZOS)
+    bx, by = round(W / 2 - belt.width / 2), round(BELT_CY - belt.height / 2)
+    bm = Image.new("L", (W, H), 0); bm.paste(belt.getchannel("A"), (bx, by))
+    img.alpha_composite(shadow(bm, 0, 0, 40, 0.38, (22, 194, 22)))
+    img.alpha_composite(shadow(bm, 0, 12, 18, 0.75))
+    img.alpha_composite(belt, (bx, by))
+
+f_first, f_code = versa(36 * T), versa(26 * T)
 for f, cx in zip(FIGHTERS, (NAME_CX, W - NAME_CX)):
     f_last = fit(f["last"], round(63 * T), NAME_W)
     lines = [(f["first"], f_first, SOFT, 16 * T), (f["last"], f_last, WHITE, 16 * T)]
-    if f["gym"]: lines.append((f["gym"], f_gym, GREEN, 14 * T))
+    if f["gym"]: lines.append((f["gym"], fit(f["gym"], 27 * T, NAME_W), GREEN, 14 * T))   # long gym names shrink to fit
     if f["code"]: lines.append(("CODE: " + f["code"], f_code, SOFT, 0))
     total = sum(cap(fn) for _, fn, _, _ in lines) + sum(g for *_, g in lines[:-1])
-    y = MID_CY - total / 2                               # the block is centred on the middle line
+    y = NAMES_CY - total / 2                             # both blocks centred on one line
     for i, (t, fn, col, gap) in enumerate(lines):
         y += cap(fn)
         put_text(img, [(t, fn, col)], cx, y, deep=(i == 1), halo=True)
         y += gap
-
-f_mid, f_sub = versa(86 * T), versa(34 * T)             # weight and gloves, centred between the names
-gap = 20 * T
-top = MID_CY - (cap(f_mid) + gap + cap(f_sub)) / 2
-put_text(img, [(MID[0], f_mid, WHITE)], W / 2, top + cap(f_mid))
-put_text(img, [(MID[1], f_sub, GREEN)], W / 2, top + cap(f_mid) + gap + cap(f_sub), deep=False)
 
 sponsors, _, _ = sponsor_row(W, H, LOGO_CY)
 img.alpha_composite(sponsors)
