@@ -40,9 +40,12 @@ and meta description. `{{> name}}` pulls in `src/partials/name.html`.
 - **NFP 1** ran Sat Oct 24 2026 at Nashua Community College. Results, champions and
   fight photos are on the site.
 - **NFP 2** is Sat March 27 2027 at the Sheraton Hotel, Nashua. It leads the home page.
-  The first fight is Kim vs Cetoute for the NFP 145 lb Muay Thai Championship. Add each
-  new fight to `src/partials/nfp2-card.html`, cut its head squares with
-  `tools/make-fighter-headshots.py`, and add a card to `src/pages/news.html`.
+  Four fights so far, two of them title fights (Kim vs Cetoute, Muay Thai; Skelli vs
+  Movessian, MMA). For each new fight: encode its poster to
+  `assets/img/posters/nfp2-<a>-<b>.webp`, add its head squares to `FIXED` in
+  `tools/make-fighter-headshots.py` and run it with that poster's name, add the bout to
+  `src/partials/nfp2-card.html` and the poster to `src/partials/nfp2-posters.html`, then
+  add a card to `src/pages/news.html`.
 - **Tickets.** NFP 2 tickets are not on sale. `SITE["TICKETS"]` in `build.py` still
   points at the NFP 1 TicketSpice page and nothing on the site links to it. Change it,
   and the `NFP 1` eyebrow in `src/partials/tickets.html`, when NFP 2 goes on sale.

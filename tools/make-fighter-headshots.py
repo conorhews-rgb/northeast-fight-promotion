@@ -46,10 +46,18 @@ CARD = {
 # sign as type. The square is given directly instead, in 1080 space:
 # (slug, face centre x, top y, edge). Framed like the NFP 1 set: crown about
 # 5% down, chin about 80% down. Slugs carry the card so the NFP 1 results keep
-# the photos from that night.
+# the photos from that night. The grey venue line still shows faint letter
+# bottoms down to about y 235 on every NFP 2 poster, so no top goes above
+# 239; tall hair gets cut at the top edge instead (Movessian, Villeges).
 FIXED = {
-    "nfp2-kim-cetoute.webp": [("nfp2-armani-kim", 283, 242, 260),
-                              ("nfp2-jeff-cetoute", 808, 239, 270)],
+    "nfp2-kim-cetoute.webp":      [("nfp2-armani-kim", 283, 242, 260),
+                                   ("nfp2-jeff-cetoute", 808, 239, 270)],
+    "nfp2-skelli-movessian.webp": [("nfp2-ronald-skelli", 270, 256, 287),
+                                   ("nfp2-joe-movessian", 800, 240, 316)],
+    "nfp2-graves-bourque.webp":   [("nfp2-justin-graves", 255, 272, 260),
+                                   ("nfp2-tyler-bourque", 805, 263, 247)],
+    "nfp2-macneil-villeges.webp": [("nfp2-liam-macneil", 265, 240, 293),
+                                   ("nfp2-josh-villeges", 790, 240, 258)],
 }
 
 

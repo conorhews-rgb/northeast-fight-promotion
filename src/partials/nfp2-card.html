@@ -1,27 +1,100 @@
 <!-- ===================== NFP 2 CARD =====================
-     Confirmed NFP 2 bouts, newest announcement last. The home page and the
-     events page both include this, so add each fight here once. Head squares
-     are cut from each NFP 2 poster by tools/make-fighter-headshots.py (FIXED). -->
-<article class="bout bout--title bout--main" data-reveal aria-label="Armani Kim versus Jeff Cetoute">
-  <header class="bout-head">
-    <span class="tag">Title fight</span>
-    <p class="bout-name">NFP 145 lb Muay Thai Championship</p>
-    <p class="meta">Muay Thai <span class="sep">/</span> 145 lbs</p>
-  </header>
-  <div class="bout-body">
-    <div class="corner">
-      <img src="assets/img/fighters/nfp2-armani-kim.jpg" alt="Armani Kim" width="320" height="320" loading="lazy">
-      <h3 class="fighter">Armani Kim</h3>
-      <p class="gym">Gate City MMA</p>
-      <p class="code">Ticket code <b>KIM</b></p>
+     Confirmed NFP 2 bouts. Title fights lead as large paired cards, then the
+     rest, pros before amateurs. The home page and the events page both include
+     this, so add each fight here once. Head squares are cut from each fight's
+     poster by tools/make-fighter-headshots.py (FIXED), and the poster itself
+     goes in src/partials/nfp2-posters.html. -->
+<div class="bouts bouts--title" data-stagger="90">
+  <article class="bout bout--title" data-reveal aria-label="Armani Kim versus Jeff Cetoute">
+    <header class="bout-head">
+      <span class="tag">Title fight</span>
+      <p class="bout-name">NFP 145 lb Muay Thai Championship</p>
+      <p class="meta">Muay Thai <span class="sep">/</span> 145 lbs</p>
+    </header>
+    <div class="bout-body">
+      <div class="corner">
+        <img src="assets/img/fighters/nfp2-armani-kim.jpg" alt="Armani Kim" width="320" height="320" loading="lazy">
+        <h3 class="fighter">Armani Kim</h3>
+        <p class="gym">Gate City MMA</p>
+        <p class="code">Ticket code <b>KIM</b></p>
+      </div>
+      <span class="vs" aria-hidden="true">VS</span>
+      <div class="corner">
+        <img src="assets/img/fighters/nfp2-jeff-cetoute.jpg" alt="Jeff Cetoute" width="320" height="320" loading="lazy">
+        <h3 class="fighter">Jeff Cetoute</h3>
+        <p class="gym">Rajasi Muay Thai</p>
+        <p class="code">Ticket code <b>CETOUTE</b></p>
+      </div>
     </div>
-    <span class="vs" aria-hidden="true">VS</span>
-    <div class="corner">
-      <img src="assets/img/fighters/nfp2-jeff-cetoute.jpg" alt="Jeff Cetoute" width="320" height="320" loading="lazy">
-      <h3 class="fighter">Jeff Cetoute</h3>
-      <p class="gym">Rajasi Muay Thai</p>
-      <p class="code">Ticket code <b>CETOUTE</b></p>
+    <p class="result">The first Muay Thai title in <b>New Hampshire history</b></p>
+  </article>
+
+  <article class="bout bout--title" data-reveal aria-label="Ronald Skelli versus Joe Movessian">
+    <header class="bout-head">
+      <span class="tag">Title fight</span>
+      <p class="bout-name">NFP 155 lb MMA Championship</p>
+      <p class="meta">MMA <span class="sep">/</span> 155 lbs</p>
+    </header>
+    <div class="bout-body">
+      <div class="corner">
+        <img src="assets/img/fighters/nfp2-ronald-skelli.jpg" alt="Ronald Skelli" width="320" height="320" loading="lazy">
+        <h3 class="fighter">Ronald Skelli</h3>
+        <p class="gym">Team Link Hooksett</p>
+        <p class="code">Ticket code <b>SKELLI</b></p>
+      </div>
+      <span class="vs" aria-hidden="true">VS</span>
+      <div class="corner">
+        <img src="assets/img/fighters/nfp2-joe-movessian.jpg" alt="Joe Movessian" width="320" height="320" loading="lazy">
+        <h3 class="fighter">Joe Movessian</h3>
+        <p class="gym">Zichelle MMA</p>
+        <p class="code">Ticket code <b>MOVESSIAN</b></p>
+      </div>
     </div>
-  </div>
-  <p class="result">The first Muay Thai title in <b>New Hampshire history</b></p>
-</article>
+  </article>
+</div>
+
+<div class="bouts bouts--card bouts--fill" data-stagger="90">
+  <article class="bout" data-reveal aria-label="Liam MacNeil versus Josh Villeges">
+    <header class="bout-head">
+      <p class="bout-name">Professional kickboxing</p>
+      <p class="meta">135 lbs <span class="sep">/</span> 4 oz gloves</p>
+    </header>
+    <div class="bout-body">
+      <div class="corner">
+        <img src="assets/img/fighters/nfp2-liam-macneil.jpg" alt="Liam MacNeil" width="320" height="320" loading="lazy">
+        <h3 class="fighter">Liam MacNeil</h3>
+        <p class="gym">KTA Nashua</p>
+        <p class="code">Ticket code <b>MACNEIL</b></p>
+      </div>
+      <span class="vs" aria-hidden="true">VS</span>
+      <div class="corner">
+        <img src="assets/img/fighters/nfp2-josh-villeges.jpg" alt="Josh Villeges" width="320" height="320" loading="lazy">
+        <h3 class="fighter">Josh Villeges</h3>
+        <p class="gym">Recon MMA</p>
+        <p class="code">Ticket code <b>VILLEGES</b></p>
+      </div>
+    </div>
+  </article>
+
+  <article class="bout" data-reveal aria-label="Justin Graves versus Tyler Bourque">
+    <header class="bout-head">
+      <p class="bout-name">Amateur MMA</p>
+      <p class="meta">145 lbs</p>
+    </header>
+    <div class="bout-body">
+      <div class="corner">
+        <img src="assets/img/fighters/nfp2-justin-graves.jpg" alt="Justin Graves" width="320" height="320" loading="lazy">
+        <h3 class="fighter">Justin Graves</h3>
+        <p class="gym">Mongoose Training Academy</p>
+        <p class="code">Ticket code <b>GRAVES</b></p>
+      </div>
+      <span class="vs" aria-hidden="true">VS</span>
+      <div class="corner">
+        <img src="assets/img/fighters/nfp2-tyler-bourque.jpg" alt="Tyler Bourque" width="320" height="320" loading="lazy">
+        <h3 class="fighter">Tyler Bourque</h3>
+        <p class="gym">Gate City MMA</p>
+        <p class="code">Ticket code <b>BOURQUE</b></p>
+      </div>
+    </div>
+  </article>
+</div>
