@@ -15,6 +15,8 @@ Fighter cutouts are transparent WebPs in assets/img/poster-src/. Each entry
 gives the eye line and face centre in the cutout's own pixels and a scale, so
 both faces land the same size on the same line.
 
+A surname in two parts can be given as "FIRST\nSECOND" to stack it on two lines at one size.
+
 Run from the repo root, naming the fight from FIGHTS:
     python3 tools/make-fight-flyer.py --fight=macneil-villeges OUT.png            1080x1350 feed
     python3 tools/make-fight-flyer.py --fight=macneil-villeges --story OUT.png    1080x1920 story
@@ -60,6 +62,12 @@ FIGHTS = {
              eye=151.3, cx=256.0, scale=0.705, contrast=1.04, bright=0.95, sat=0.88, tint=(0.97, 1.0, 1.04)),   # red pads warm him: cooled
         dict(first="JOE", last="MOVESSIAN", gym="ZICHELLE MMA", code="MOVESSIAN", img="nfp2-joe-movessian.webp",
              eye=227.2, cx=275.9, scale=0.648, contrast=1.06, bright=0.95, sat=0.92, tint=(1.0, 1.0, 1.0)),
+    ]),
+    "groudin-coreas-landaverde": dict(bout=("AMATEUR ", "KICKBOXING"), detail=("150 LBS",), fighters=[
+        dict(first="NELSON", last="GROUDIN", gym="TEAM LINK HOOKSETT", code="GROUDIN", img="nfp2-nelson-groudin.webp",
+             eye=163.4, cx=227.3, scale=0.609, contrast=1.04, bright=0.95, sat=0.88, tint=(0.97, 1.0, 1.04)),   # red pads warm him: cooled
+        dict(first="JHOSTIN", last="COREAS\nLANDAVERDE", gym="ZICHELLE MMA", code="COREAS", img="nfp2-jhostin-coreas-landaverde.webp",
+             eye=228.5, cx=411.1, scale=0.472, contrast=1.06, bright=0.93, sat=0.86, tint=(1.0, 1.0, 1.0)),   # phone flash: toned down to sit with Groudin
     ]),
 }
 BOUT, DETAIL, FIGHTERS = FIGHTS[FIGHT]["bout"], FIGHTS[FIGHT]["detail"], FIGHTS[FIGHT]["fighters"]
@@ -268,15 +276,16 @@ if TITLE:                                               # the belt, with a soft 
 
 f_first, f_code = versa(36 * T), versa(26 * T)
 for f, cx in zip(FIGHTERS, (NAME_CX, W - NAME_CX)):
-    f_last = fit(f["last"], round(63 * T), NAME_W)
-    lines = [(f["first"], f_first, SOFT, 16 * T), (f["last"], f_last, WHITE, 16 * T)]
+    last = f["last"].split("\n")                       # a two-part surname stacks, both lines one size
+    f_last = min((fit(t, round(63 * T), NAME_W) for t in last), key=lambda fn: fn.size)
+    lines = [(f["first"], f_first, SOFT, 16 * T)] + [(t, f_last, WHITE, 16 * T) for t in last]
     if f["gym"]: lines.append((f["gym"], fit(f["gym"], 27 * T, NAME_W), GREEN, 14 * T))   # long gym names shrink to fit
     if f["code"]: lines.append(("CODE: " + f["code"], f_code, SOFT, 0))
     total = sum(cap(fn) for _, fn, _, _ in lines) + sum(g for *_, g in lines[:-1])
     y = NAMES_CY - total / 2                             # both blocks centred on one line
     for i, (t, fn, col, gap) in enumerate(lines):
         y += cap(fn)
-        put_text(img, [(t, fn, col)], cx, y, deep=(i == 1), halo=True)
+        put_text(img, [(t, fn, col)], cx, y, deep=(fn is f_last), halo=True)
         y += gap
 
 sponsors, _, _ = sponsor_row(W, H, LOGO_CY)
