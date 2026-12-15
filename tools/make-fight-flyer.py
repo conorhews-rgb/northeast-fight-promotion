@@ -64,7 +64,7 @@ FIGHTS = {
              eye=227.2, cx=275.9, scale=0.648, contrast=1.06, bright=0.95, sat=0.92, tint=(1.0, 1.0, 1.0)),
     ]),
     "groudin-coreas-landaverde": dict(bout=("AMATEUR ", "KICKBOXING"), detail=("150 LBS",), fighters=[
-        dict(first="NELSON", last="GROUDIN", gym="TEAM LINK HOOKSETT", code="GROUDIN", img="nfp2-nelson-groudin.webp",
+        dict(first="NELSON “NELLY”", last="GROUDIN", gym="TEAM LINK HOOKSETT", code="GROUDIN", img="nfp2-nelson-groudin.webp",
              eye=163.4, cx=227.3, scale=0.609, contrast=1.04, bright=0.95, sat=0.88, tint=(0.97, 1.0, 1.04)),   # red pads warm him: cooled
         dict(first="JHOSTIN", last="COREAS\nLANDAVERDE", gym="ZICHELLE MMA", code="COREAS", img="nfp2-jhostin-coreas-landaverde.webp",
              eye=228.5, cx=411.1, scale=0.472, contrast=1.06, bright=0.93, sat=0.86, tint=(1.0, 1.0, 1.0)),   # phone flash: toned down to sit with Groudin
