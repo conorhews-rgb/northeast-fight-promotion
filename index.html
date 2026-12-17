@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Northeast Fight Promotion</title>
-<meta name="description" content="Northeast Fight Promotion is a combat sports promotion in southern New Hampshire. NFP 2 is Saturday March 27 at the Sheraton Hotel in Nashua, NH, headlined by the first Muay Thai title in New Hampshire history. Fighter applications are open.">
+<meta name="description" content="Northeast Fight Promotion is a combat sports promotion in southern New Hampshire. NFP 2 is Saturday March 27 at the Sheraton Hotel in Nashua, NH, with two title fights: Kim vs Cetoute for the NFP 145 lb Muay Thai Championship and Skelli vs Movessian for the NFP 155 lb MMA Championship. Fighter applications are open.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Northeast Fight Promotion">
-<meta property="og:description" content="Northeast Fight Promotion is a combat sports promotion in southern New Hampshire. NFP 2 is Saturday March 27 at the Sheraton Hotel in Nashua, NH, headlined by the first Muay Thai title in New Hampshire history. Fighter applications are open.">
+<meta property="og:description" content="Northeast Fight Promotion is a combat sports promotion in southern New Hampshire. NFP 2 is Saturday March 27 at the Sheraton Hotel in Nashua, NH, with two title fights: Kim vs Cetoute for the NFP 145 lb Muay Thai Championship and Skelli vs Movessian for the NFP 155 lb MMA Championship. Fighter applications are open.">
 <meta property="og:image" content="assets/img/nfp-logo.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/BarlowCondensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=ca45a4be67">
+<link rel="stylesheet" href="assets/css/site.css?v=3686d3b7fa">
 </head>
 <body>
 
@@ -120,8 +120,8 @@
           <h1 class="event-mark">NF<span>P 2</span></h1>
           <p class="event-when">Saturday&nbsp;March&nbsp;27 <i>|</i> Sheraton&nbsp;Hotel <i>|</i> Nashua,&nbsp;NH</p>
           <p class="lede">
-            We want this to be the biggest card we have done yet. The first fight is
-            already signed, and it is the first Muay Thai title in New Hampshire history.
+            We want this to be the biggest card we have done yet. Two title fights are
+            already signed, including the first Muay Thai title in New Hampshire history.
           </p>
           <ul class="bonus-strip" aria-label="Fight night bonuses">
             <li><b>$2,000</b> Fight of the Night</li>
@@ -129,7 +129,7 @@
           </ul>
           <div class="btn-row">
             <a class="btn" href="fight-for-us.html#apply">Apply to fight</a>
-            <a class="btn btn--ghost" href="#first-fight">See the first fight</a>
+            <a class="btn btn--ghost" href="#nfp2-card">See the card</a>
           </div>
         </div>
       </div>
@@ -142,8 +142,17 @@
         <h2>Top stories</h2>
         <ul>
           <li>
-            <a href="#first-fight">
+            <a href="#nfp2-card">
               <span class="n">1</span>
+              <span>
+                <span class="k">Title fight</span>
+                <span class="t">Skelli vs Movessian for NFP MMA gold</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="#nfp2-card">
+              <span class="n">2</span>
               <span>
                 <span class="k">Title fight</span>
                 <span class="t">Kim vs Cetoute for NFP Muay Thai gold</span>
@@ -152,7 +161,7 @@
           </li>
           <li>
             <a href="#bonuses">
-              <span class="n">2</span>
+              <span class="n">3</span>
               <span>
                 <span class="k">Bonuses</span>
                 <span class="t">$2,000 for Fight of the Night</span>
@@ -161,19 +170,10 @@
           </li>
           <li>
             <a href="fight-for-us.html#apply">
-              <span class="n">3</span>
+              <span class="n">4</span>
               <span>
                 <span class="k">Fighters</span>
                 <span class="t">Applications are open for NFP 2</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="#fights">
-              <span class="n">4</span>
-              <span>
-                <span class="k">Results</span>
-                <span class="t">Barry and Walsh crowned at NFP 1</span>
               </span>
             </a>
           </li>
@@ -183,59 +183,146 @@
   </div>
 </section>
 
-<!-- ===================== NFP 2: FIRST FIGHT ===================== -->
-<section class="section section--edge" id="first-fight">
+<!-- ===================== NFP 2: THE CARD =====================
+     The fights live in src/partials/nfp2-card.html and the posters in
+     src/partials/nfp2-posters.html; the events page shows the same two. -->
+<section class="section section--edge" id="nfp2-card">
   <div class="wrap">
     <div class="section-head">
       <div data-reveal>
         <span class="bar"></span>
-        <h2>First fight<br>announced</h2>
+        <h2>NFP 2<br>fight card</h2>
       </div>
       <p class="meta" data-reveal="right">NFP 2 <span class="sep">/</span> Sat, Mar 27 2027 <span class="sep">/</span> Sheraton Hotel, Nashua</p>
     </div>
 
-    <div class="feature">
-      <a class="poster" href="assets/img/posters/nfp2-kim-cetoute.webp" target="_blank" rel="noopener" data-reveal="left">
-        <img src="assets/img/posters/nfp2-kim-cetoute.webp" width="1080" height="1350" loading="lazy"
-             alt="NFP 2 poster. Armani Kim vs Jeff Cetoute for the NFP 145 lb Muay Thai Championship.">
-      </a>
-      <div class="feature-body" data-reveal="right">
-        <p class="lede">
-          Armani Kim and Jeff Cetoute both won at NFP 1. On March 27 they meet for the
-          NFP 145 lb Muay Thai Championship, the first Muay Thai title in New Hampshire
-          history.
-        </p>
-        <div class="bouts">
-          <!-- ===================== NFP 2 CARD =====================
-     Confirmed NFP 2 bouts, newest announcement last. The home page and the
-     events page both include this, so add each fight here once. Head squares
-     are cut from each NFP 2 poster by tools/make-fighter-headshots.py (FIXED). -->
-<article class="bout bout--title bout--main" data-reveal aria-label="Armani Kim versus Jeff Cetoute">
-  <header class="bout-head">
-    <span class="tag">Title fight</span>
-    <p class="bout-name">NFP 145 lb Muay Thai Championship</p>
-    <p class="meta">Muay Thai <span class="sep">/</span> 145 lbs</p>
-  </header>
-  <div class="bout-body">
-    <div class="corner">
-      <img src="assets/img/fighters/nfp2-armani-kim.jpg" alt="Armani Kim" width="320" height="320" loading="lazy">
-      <h3 class="fighter">Armani Kim</h3>
-      <p class="gym">Gate City MMA</p>
-      <p class="code">Ticket code <b>KIM</b></p>
-    </div>
-    <span class="vs" aria-hidden="true">VS</span>
-    <div class="corner">
-      <img src="assets/img/fighters/nfp2-jeff-cetoute.jpg" alt="Jeff Cetoute" width="320" height="320" loading="lazy">
-      <h3 class="fighter">Jeff Cetoute</h3>
-      <p class="gym">Rajasi Muay Thai</p>
-      <p class="code">Ticket code <b>CETOUTE</b></p>
-    </div>
-  </div>
-  <p class="result">The first Muay Thai title in <b>New Hampshire history</b></p>
-</article>
-
-        </div>
+    <!-- ===================== NFP 2 CARD =====================
+     Confirmed NFP 2 bouts. Title fights lead as large paired cards, then the
+     rest, pros before amateurs. The home page and the events page both include
+     this, so add each fight here once. Head squares are cut from each fight's
+     poster by tools/make-fighter-headshots.py (FIXED), and the poster itself
+     goes in src/partials/nfp2-posters.html. -->
+<div class="bouts bouts--title" data-stagger="90">
+  <article class="bout bout--title" data-reveal aria-label="Armani Kim versus Jeff Cetoute">
+    <header class="bout-head">
+      <span class="tag">Title fight</span>
+      <p class="bout-name">NFP 145 lb Muay Thai Championship</p>
+      <p class="meta">Muay Thai <span class="sep">/</span> 145 lbs</p>
+    </header>
+    <div class="bout-body">
+      <div class="corner">
+        <img src="assets/img/fighters/nfp2-armani-kim.jpg" alt="Armani Kim" width="320" height="320" loading="lazy">
+        <h3 class="fighter">Armani Kim</h3>
+        <p class="gym">Gate City MMA</p>
+        <p class="code">Ticket code <b>KIM</b></p>
       </div>
+      <span class="vs" aria-hidden="true">VS</span>
+      <div class="corner">
+        <img src="assets/img/fighters/nfp2-jeff-cetoute.jpg" alt="Jeff Cetoute" width="320" height="320" loading="lazy">
+        <h3 class="fighter">Jeff Cetoute</h3>
+        <p class="gym">Rajasi Muay Thai</p>
+        <p class="code">Ticket code <b>CETOUTE</b></p>
+      </div>
+    </div>
+    <p class="result">The first Muay Thai title in <b>New Hampshire history</b></p>
+  </article>
+
+  <article class="bout bout--title" data-reveal aria-label="Ronald Skelli versus Joe Movessian">
+    <header class="bout-head">
+      <span class="tag">Title fight</span>
+      <p class="bout-name">NFP 155 lb MMA Championship</p>
+      <p class="meta">MMA <span class="sep">/</span> 155 lbs</p>
+    </header>
+    <div class="bout-body">
+      <div class="corner">
+        <img src="assets/img/fighters/nfp2-ronald-skelli.jpg" alt="Ronald Skelli" width="320" height="320" loading="lazy">
+        <h3 class="fighter">Ronald Skelli</h3>
+        <p class="gym">Team Link Hooksett</p>
+        <p class="code">Ticket code <b>SKELLI</b></p>
+      </div>
+      <span class="vs" aria-hidden="true">VS</span>
+      <div class="corner">
+        <img src="assets/img/fighters/nfp2-joe-movessian.jpg" alt="Joe Movessian" width="320" height="320" loading="lazy">
+        <h3 class="fighter">Joe Movessian</h3>
+        <p class="gym">Zichelle MMA</p>
+        <p class="code">Ticket code <b>MOVESSIAN</b></p>
+      </div>
+    </div>
+  </article>
+</div>
+
+<div class="bouts bouts--card bouts--fill" data-stagger="90">
+  <article class="bout" data-reveal aria-label="Liam MacNeil versus Josh Villeges">
+    <header class="bout-head">
+      <p class="bout-name">Professional kickboxing</p>
+      <p class="meta">135 lbs <span class="sep">/</span> 4 oz gloves</p>
+    </header>
+    <div class="bout-body">
+      <div class="corner">
+        <img src="assets/img/fighters/nfp2-liam-macneil.jpg" alt="Liam MacNeil" width="320" height="320" loading="lazy">
+        <h3 class="fighter">Liam MacNeil</h3>
+        <p class="gym">KTA Nashua</p>
+        <p class="code">Ticket code <b>MACNEIL</b></p>
+      </div>
+      <span class="vs" aria-hidden="true">VS</span>
+      <div class="corner">
+        <img src="assets/img/fighters/nfp2-josh-villeges.jpg" alt="Josh Villeges" width="320" height="320" loading="lazy">
+        <h3 class="fighter">Josh Villeges</h3>
+        <p class="gym">Recon MMA</p>
+        <p class="code">Ticket code <b>VILLEGES</b></p>
+      </div>
+    </div>
+  </article>
+
+  <article class="bout" data-reveal aria-label="Justin Graves versus Tyler Bourque">
+    <header class="bout-head">
+      <p class="bout-name">Amateur MMA</p>
+      <p class="meta">145 lbs</p>
+    </header>
+    <div class="bout-body">
+      <div class="corner">
+        <img src="assets/img/fighters/nfp2-justin-graves.jpg" alt="Justin Graves" width="320" height="320" loading="lazy">
+        <h3 class="fighter">Justin Graves</h3>
+        <p class="gym">Mongoose Training Academy</p>
+        <p class="code">Ticket code <b>GRAVES</b></p>
+      </div>
+      <span class="vs" aria-hidden="true">VS</span>
+      <div class="corner">
+        <img src="assets/img/fighters/nfp2-tyler-bourque.jpg" alt="Tyler Bourque" width="320" height="320" loading="lazy">
+        <h3 class="fighter">Tyler Bourque</h3>
+        <p class="gym">Gate City MMA</p>
+        <p class="code">Ticket code <b>BOURQUE</b></p>
+      </div>
+    </div>
+  </article>
+</div>
+
+    <!-- ===================== NFP 2 POSTERS =====================
+     One per announced fight, in card order. Each opens full size. Encode a new
+     one from the PNG to assets/img/posters/nfp2-<a>-<b>.webp at quality 84. -->
+<div class="poster-strip" data-stagger="80">
+  <a class="poster" href="assets/img/posters/nfp2-kim-cetoute.webp" target="_blank" rel="noopener" data-reveal>
+    <img src="assets/img/posters/nfp2-kim-cetoute.webp" width="1080" height="1350" loading="lazy"
+         alt="NFP 2 poster. Armani Kim vs Jeff Cetoute for the NFP 145 lb Muay Thai Championship.">
+  </a>
+  <a class="poster" href="assets/img/posters/nfp2-skelli-movessian.webp" target="_blank" rel="noopener" data-reveal>
+    <img src="assets/img/posters/nfp2-skelli-movessian.webp" width="1080" height="1350" loading="lazy"
+         alt="NFP 2 poster. Ronald Skelli vs Joe Movessian for the NFP 155 lb MMA Championship.">
+  </a>
+  <a class="poster" href="assets/img/posters/nfp2-macneil-villeges.webp" target="_blank" rel="noopener" data-reveal>
+    <img src="assets/img/posters/nfp2-macneil-villeges.webp" width="1080" height="1350" loading="lazy"
+         alt="NFP 2 poster. Liam MacNeil vs Josh Villeges, professional kickboxing, 135 lbs, 4 oz gloves.">
+  </a>
+  <a class="poster" href="assets/img/posters/nfp2-graves-bourque.webp" target="_blank" rel="noopener" data-reveal>
+    <img src="assets/img/posters/nfp2-graves-bourque.webp" width="1080" height="1350" loading="lazy"
+         alt="NFP 2 poster. Justin Graves vs Tyler Bourque, amateur MMA, 145 lbs.">
+  </a>
+</div>
+
+
+    <div class="card-cta" data-reveal>
+      <p>More fights go up here as they are signed. Fight of the Night pays <b>$2,000</b> and Performance of the Night pays <b>$1,000</b>, amateur or pro.</p>
+      <a class="btn" href="fight-for-us.html#apply">Apply to fight</a>
     </div>
   </div>
 </section>
@@ -874,6 +961,6 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=d4bfb2e7e2"></script>
+<script src="assets/js/site.js?v=37692a9f67"></script>
 </body>
 </html>
