@@ -10,8 +10,9 @@ size, lit, then set in perspective with a soft shadow, the back one darker and
 out of focus, over a green glow, a light streak and a few sparks.
 
 Under them the headline. "dec20": TICKETS ON SALE, DECEMBER 20, and the site
-in an outlined pill. "now": TICKETS ON SALE, NOW between two light bars, the
-site on a solid green button, and a brighter glow. Edit POSTS to change the
+in an outlined pill. "now": TICKETS ON SALE, a larger NOW, the site on a solid
+green button, and a brighter glow (bars=True flanks the green line with two
+bars of light; neither post uses it). Edit POSTS to change the
 wording, TICKET to change what is printed on the ticket.
 
 "NFP 2" is Arial Black to match the logo; all other lettering is Versa Versa
@@ -50,7 +51,7 @@ def versa(px):
 
 POSTS = {
     "dec20": dict(lead="TICKETS ON SALE", big="DECEMBER 20", bars=False, site="NFPFIGHTS.COM", solid=False, heat=0.0),
-    "now":   dict(lead="TICKETS ON SALE", big="NOW",         bars=True,  site="NFPFIGHTS.COM", solid=True,  heat=1.0),
+    "now":   dict(lead="TICKETS ON SALE", big="NOW",         bars=False, site="NFPFIGHTS.COM", solid=True,  heat=1.0),
 }
 DATE, VENUE = "SATURDAY MARCH 27", "SHERATON HOTEL  |  NASHUA, NH"
 TICKET = dict(eyebrow="OFFICIAL EVENT TICKET", date="SATURDAY MARCH 27 2027", venue="SHERATON HOTEL  |  NASHUA, NH",
@@ -421,7 +422,7 @@ def render(key):
     big_y = LEAD_Y + BIG_GAP[key] + cap(f_big)
     m = put_text(img, [(P["big"], f_big, GREEN)], W / 2, big_y, glow=0.34 + 0.10 * heat)
     top_light(img, m, 0.30)
-    if P["bars"]:                                       # NOW sits between two bars of light
+    if P["bars"]:                                       # optional: the green line between two bars of light
         bw = width_of([(P["big"], f_big)])
         cy = big_y - cap(f_big) / 2
         a = arr(img)
