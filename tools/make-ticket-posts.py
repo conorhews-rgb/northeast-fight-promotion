@@ -10,9 +10,10 @@ size, lit, then set in perspective with a soft shadow, the back one darker and
 out of focus, over a green glow, a light streak and a few sparks.
 
 Under them the headline. "dec20": TICKETS ON SALE, DECEMBER 20, and the site
-in an outlined pill. "now": TICKETS ON SALE, a larger NOW, the site on a solid
-green button, and a brighter glow (bars=True flanks the green line with two
-bars of light; neither post uses it). Edit POSTS to change the
+in an outlined pill. "now": the same post with a larger NOW as the green line;
+nothing else differs. Three options neither post uses: bars=True flanks the
+green line with two bars of light, solid=True puts the site on a solid green
+button, heat=1.0 brightens the glow. Edit POSTS to change the
 wording, TICKET to change what is printed on the ticket.
 
 "NFP 2" is Arial Black to match the logo; all other lettering is Versa Versa
@@ -51,7 +52,7 @@ def versa(px):
 
 POSTS = {
     "dec20": dict(lead="TICKETS ON SALE", big="DECEMBER 20", bars=False, site="NFPFIGHTS.COM", solid=False, heat=0.0),
-    "now":   dict(lead="TICKETS ON SALE", big="NOW",         bars=False, site="NFPFIGHTS.COM", solid=True,  heat=1.0),
+    "now":   dict(lead="TICKETS ON SALE", big="NOW",         bars=False, site="NFPFIGHTS.COM", solid=False, heat=0.0),
 }
 DATE, VENUE = "SATURDAY MARCH 27", "SHERATON HOTEL  |  NASHUA, NH"
 TICKET = dict(eyebrow="OFFICIAL EVENT TICKET", date="SATURDAY MARCH 27 2027", venue="SHERATON HOTEL  |  NASHUA, NH",
@@ -221,7 +222,11 @@ def ticket_face(k):
 
     # lettering on the body
     x0 = 0.392 * TW
-    f_eye, f_date, f_ven = versa(14.5 * k), versa(26.5 * k), versa(17 * k)
+    room = PX - NOTCH - 5 * k - 20 * k - x0                 # lettering stops 20k short of the body's keyline
+    def fit(text, px):
+        while width_of([(text, versa(px * k))]) > room: px -= 0.25
+        return versa(px * k)
+    f_eye, f_date, f_ven = versa(14.5 * k), fit(TICKET["date"], 26.5), fit(TICKET["venue"], 17)
     f_t = ImageFont.truetype(ARIAL_BLACK, 104 * k)
     y_t = 0.585 * TH                                        # NFP 2 baseline
     put_text(img, [(TICKET["eyebrow"], f_eye, GREEN)], x0 + 2 * k, y_t - cap(f_t) - 26 * k, align="l", flat=True, track=3.2 * k)
