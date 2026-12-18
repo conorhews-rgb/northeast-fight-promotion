@@ -7,7 +7,8 @@ bottom. The hero is a pair of event tickets drawn here, not a photo: black
 stock, the logo over cage mesh on the left, NFP 2 with the date and
 venue, a perforated stub with a barcode. They are built flat at twice the
 size, lit, then set in perspective with a soft shadow, the back one darker and
-out of focus, over a green glow, a light streak and a few sparks.
+out of focus, over a green glow. Nothing else sits around them: no light
+streak, no sparks.
 
 Under them the headline. "dec20": TICKETS ON SALE, DECEMBER 20, and the site
 in an outlined pill. "now": the same post with a larger NOW as the green line;
@@ -357,35 +358,15 @@ def render(key):
     base = base * (1 - 0.90 * np.clip((ys - 800) / 150, 0, 1))[:, None, None]
     base = screen(base, (22, 110, 38), radial(W / 2, 1040, 600, 230, 1.6) * (0.40 + 0.14 * heat))
 
-    # light behind the tickets: a wide green bloom, a hot core, and a streak that runs out past both ends
+    # light behind the tickets: a wide green bloom and a hot core
     tcx, tcy = 540, 622
     base = screen(base, (26, 150, 46), radial(tcx, tcy, 640, 330, 1.5) * (0.50 + 0.22 * heat))
     base = screen(base, (150, 255, 170), radial(tcx, tcy, 380, 190, 2.2) * (0.22 + 0.16 * heat))
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    sy = tcy + 26 + (xx - tcx) * math.tan(math.radians(FRONT["rot"]))            # the streak follows the front ticket
-    fall = np.exp(-((xx - tcx) / 640) ** 2)
-    streak = np.exp(-((yy - sy) / 2.2) ** 2) + np.exp(-((yy - sy) / 18) ** 2) * 0.40
-    base = screen(base, (190, 255, 200), streak * fall * (0.74 + 0.22 * heat))
 
     vig = np.sqrt(((xx - W / 2) / (W * .62)) ** 2 + ((yy - H / 2) / (H * .62)) ** 2)
     base = base * (1 - 0.38 * np.clip((vig - 0.6) / 0.6, 0, 1) ** 1.5)[..., None]
 
-    # sparks: out-of-focus discs behind, sharp motes around the tickets
-    rng = np.random.default_rng(2027)
-    dust = Image.new("L", (W, H), 0); dd = ImageDraw.Draw(dust)
-    for _ in range(16):
-        x, y, r = rng.normal(tcx, 330), rng.normal(tcy, 170), rng.uniform(7, 20)
-        dd.ellipse((x - r, y - r, x + r, y + r), fill=int(rng.uniform(16, 44)))
-    dust = dust.filter(ImageFilter.GaussianBlur(2.2))
-    motes = Image.new("L", (W, H), 0); md = ImageDraw.Draw(motes)
-    for _ in range(int(120 + 70 * heat)):
-        x, y, r = rng.normal(tcx, 300), rng.normal(tcy + 10, 150), rng.uniform(0.6, 2.3) ** 1.25
-        md.ellipse((x - r, y - r, x + r, y + r), fill=int(rng.uniform(90, 255)))
-    motes_a = np.asarray(motes.filter(ImageFilter.GaussianBlur(0.55)), np.float32) / 255
-    halo_a = np.asarray(motes.filter(ImageFilter.GaussianBlur(5)), np.float32) / 255
-    base = screen(base, (70, 230, 90), np.asarray(dust, np.float32) / 255 * (0.8 + 0.3 * heat))
-    base = screen(base, (60, 230, 80), halo_a * 1.5)
-    base = screen(base, (214, 255, 220), motes_a * 0.85)
     img = img_of(base).convert("RGBA")
 
     # the tickets
@@ -396,16 +377,6 @@ def render(key):
     img.alpha_composite(shadow(both, 0, 0, 12, 0.34 + 0.16 * heat, (96, 240, 116)))
     lay(img, back, lift=18, dim=0.52 + 0.06 * heat, soft=1.4, rim=0.34)
     lay(img, front, lift=30, rim=0.55)
-
-    # a few motes in front of the tickets, so they sit in the air and not on a backdrop
-    front = Image.new("L", (W, H), 0); fd = ImageDraw.Draw(front)
-    for _ in range(int(16 + 12 * heat)):
-        x, y, r = rng.normal(tcx, 330), rng.normal(tcy + 20, 170), rng.uniform(0.8, 2.6)
-        fd.ellipse((x - r, y - r, x + r, y + r), fill=int(rng.uniform(110, 255)))
-    a = arr(img)
-    a = screen(a, (60, 230, 80), np.asarray(front.filter(ImageFilter.GaussianBlur(6)), np.float32) / 255 * 1.4)
-    a = screen(a, (220, 255, 226), np.asarray(front.filter(ImageFilter.GaussianBlur(0.6)), np.float32) / 255 * 0.9)
-    img = img_of(a).convert("RGBA")
 
     # top block
     ft = ImageFont.truetype(ARIAL_BLACK, TITLE_PX)
