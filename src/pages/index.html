@@ -1,4 +1,4 @@
-<!--{"slug": "index", "title": "Northeast Fight Promotion", "desc": "Northeast Fight Promotion is a combat sports promotion in southern New Hampshire. NFP 2 is Saturday March 27 at the Sheraton Hotel in Nashua, NH, with two title fights: Kim vs Cetoute for the NFP 145 lb Muay Thai Championship and Skelli vs Movessian for the NFP 155 lb MMA Championship. Fighter applications are open."}-->
+<!--{"slug": "index", "title": "Northeast Fight Promotion", "desc": "Northeast Fight Promotion is a combat sports promotion in southern New Hampshire. NFP 2 is Saturday March 27 at the Sheraton Hotel in Nashua, NH, with two title fights: Kim vs Cetoute for the NFP 145 lb Muay Thai Championship and Skelli vs Movessian for the NFP 155 lb MMA Championship. Tickets are on sale now."}-->
 <!-- ===================== INTRO =====================
      Greets you with the mark, then flies it onto the hero logo while the rest
      of the page builds in underneath. Falls back to a plain CSS fade if JS
@@ -34,37 +34,37 @@
         </div>
 
         <div class="hero-card hero-card--event">
-          <p class="meta"><span class="dot"></span>Officially announced</p>
+          <p class="meta meta--live"><span class="dot"></span>Tickets on sale now</p>
           <h1 class="event-mark">NF<span>P 2</span></h1>
           <p class="event-when">Saturday&nbsp;March&nbsp;27 <i>|</i> Sheraton&nbsp;Hotel <i>|</i> Nashua,&nbsp;NH</p>
           <p class="lede">
-            We want this to be the biggest card we have done yet. Two title fights are
-            already signed, including the first Muay Thai title in New Hampshire history.
+            Tickets are on sale now for the biggest card we have done yet. Two title fights
+            are already signed, including the first Muay Thai title in New Hampshire history.
           </p>
           <ul class="bonus-strip" aria-label="Fight night bonuses">
             <li><b>$2,000</b> Fight of the Night</li>
             <li><b>$1,000</b> Performance of the Night</li>
           </ul>
           <div class="btn-row">
-            <a class="btn" href="fight-for-us.html#apply">Apply to fight</a>
-            <a class="btn btn--ghost" href="#nfp2-card">See the card</a>
+            <a class="btn" href="{{TICKETS}}" data-tickets>Buy tickets</a>
+            <a class="btn btn--ghost" href="fight-for-us.html#apply">Apply to fight</a>
           </div>
         </div>
       </div>
 
       <aside class="rail rail--poster">
-        <a class="rail-poster" href="assets/img/posters/nfp2-announcement.webp" target="_blank" rel="noopener">
-          <img src="assets/img/posters/nfp2-announcement.webp" width="1080" height="1350"
-               alt="NFP 2 poster. Saturday March 27, Sheraton Hotel, Nashua, NH. Tickets on sale soon.">
+        <a class="rail-poster" href="{{TICKETS}}" data-tickets aria-label="Buy NFP 2 tickets">
+          <img src="assets/img/posters/nfp2-on-sale-now.webp" width="1080" height="1920"
+               alt="NFP 2 poster. Saturday March 27, Sheraton Hotel, Nashua, NH. Tickets on sale now.">
         </a>
         <h2>Top stories</h2>
         <ul>
           <li>
-            <a href="#nfp2-card">
+            <a href="{{TICKETS}}" data-tickets>
               <span class="n">1</span>
               <span>
-                <span class="k">Title fight</span>
-                <span class="t">Skelli vs Movessian for NFP MMA gold</span>
+                <span class="k">Tickets</span>
+                <span class="t">NFP 2 tickets are on sale now</span>
               </span>
             </a>
           </li>
@@ -73,25 +73,25 @@
               <span class="n">2</span>
               <span>
                 <span class="k">Title fight</span>
+                <span class="t">Skelli vs Movessian for NFP MMA gold</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="#nfp2-card">
+              <span class="n">3</span>
+              <span>
+                <span class="k">Title fight</span>
                 <span class="t">Kim vs Cetoute for NFP Muay Thai gold</span>
               </span>
             </a>
           </li>
           <li>
             <a href="#bonuses">
-              <span class="n">3</span>
+              <span class="n">4</span>
               <span>
                 <span class="k">Bonuses</span>
                 <span class="t">$2,000 for Fight of the Night</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="fight-for-us.html#apply">
-              <span class="n">4</span>
-              <span>
-                <span class="k">Fighters</span>
-                <span class="t">Applications are open for NFP 2</span>
               </span>
             </a>
           </li>
@@ -118,8 +118,8 @@
     {{> nfp2-posters}}
 
     <div class="card-cta" data-reveal>
-      <p>More fights go up here as they are signed. Fight of the Night pays <b>$2,000</b> and Performance of the Night pays <b>$1,000</b>, amateur or pro.</p>
-      <a class="btn" href="fight-for-us.html#apply">Apply to fight</a>
+      <p>Supporting a fighter? Enter their ticket code in the <b>Coupon Code</b> box at checkout so they get the credit. More fights go up here as they are signed.</p>
+      <a class="btn" href="{{TICKETS}}" data-tickets>Buy tickets</a>
     </div>
   </div>
 </section>
@@ -351,5 +351,3 @@
 </section>
 
 {{> notify}}
-
-{{> tickets}}

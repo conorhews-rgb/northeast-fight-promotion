@@ -11,9 +11,12 @@ Each page in src/pages/ starts with a JSON config comment:
 
     <!--{"slug": "events", "title": "...", "desc": "..."}-->
 
-Body text supports these includes:
+Body text can pull in any partial with {{> name}}, for example:
     {{> notify}}    the "be first to know" CTA band
-    {{> tickets}}   the ticket overlay, needed on any page with a buy button
+
+The ticket overlay (src/partials/tickets.html) goes on every page
+automatically, because the header carries a Buy Tickets button. Any link
+with data-tickets opens it.
 """
 
 import json
@@ -34,7 +37,7 @@ SITE = {
     "FORM_KEY": "33906421-7b0c-4e48-bcbb-ed44cda7f1c4",
     # The TicketSpice page. Every ticket CTA and the overlay point here, so
     # this is the only line to change when a new card goes on sale.
-    "TICKETS": "https://northeastfightpromotions.ticketspice.com/northeast-fight-promotion-1",
+    "TICKETS": "https://northeastfightpromotions.ticketspice.com/northeast-fight-promotion-2",
 }
 
 CONFIG_RE = re.compile(r"^\s*<!--(\{.*?\})-->\s*", re.S)
@@ -91,6 +94,7 @@ def build_page(path: pathlib.Path) -> str:
         fill(partial("head"), TITLE=cfg["title"], DESC=cfg["desc"]),
         fill(partial("header"), NOTIFY=notify),
         body,
+        fill(partial("tickets")),
         fill(partial("footer"), NOTIFY=notify),
     ])
 
