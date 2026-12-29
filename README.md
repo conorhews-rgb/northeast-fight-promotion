@@ -46,9 +46,12 @@ and meta description. `{{> name}}` pulls in `src/partials/name.html`.
   `tools/make-fighter-headshots.py` and run it with that poster's name, add the bout to
   `src/partials/nfp2-card.html` and the poster to `src/partials/nfp2-posters.html`, then
   add a card to `src/pages/news.html`.
-- **Tickets.** NFP 2 tickets are not on sale. `SITE["TICKETS"]` in `build.py` still
-  points at the NFP 1 TicketSpice page and nothing on the site links to it. Change it,
-  and the `NFP 1` eyebrow in `src/partials/tickets.html`, when NFP 2 goes on sale.
+- **Tickets.** NFP 2 is on sale (since Dec 2026). `SITE["TICKETS"]` in `build.py` is the
+  TicketSpice page, and every Buy Tickets link, including the one in the header, uses it
+  with `data-tickets`, which opens the page in an overlay on the site. The overlay
+  (`src/partials/tickets.html`) is added to every page by `build.py`. For the next card,
+  change `SITE["TICKETS"]` and the eyebrow in that partial. Fighter ticket codes go in
+  TicketSpice's Coupon Code box.
 - **Still placeholders.** All four footer social icons point at `#`. Shop prices are
   placeholders and the shop has no store behind it.
 

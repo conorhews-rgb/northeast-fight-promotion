@@ -388,7 +388,8 @@ p:last-child { margin-bottom: 0; }
 .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
 .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
-@media (max-width: 1120px) { .burger { display: block; } }
+/* same breakpoint that hides .nav-links, or between the two there is no menu */
+@media (max-width: 1320px) { .burger { display: block; } }
 
 /* mobile drawer */
 .mobile-menu {
@@ -1778,12 +1779,32 @@ html.tk-open { overflow: hidden; }
   transition: border-color 0.25s var(--ease);
 }
 .rail .rail-poster:hover { padding-left: 0; background: none; border-color: var(--green); }
-.rail-poster img { width: 100%; height: auto; aspect-ratio: 4 / 5; }
+/* shape comes from the img's width and height, so a 4:5 or 9:16 poster both fit */
+.rail-poster img { width: 100%; height: auto; }
 /* stacked under the hero on narrower screens: keep the poster phone sized */
 @media (max-width: 1100px) {
   .rail--poster { border-left: 0; }
-  .rail .rail-poster { max-width: 460px; margin-inline: auto; }
+  .rail .rail-poster { max-width: 340px; margin-inline: auto; }
 }
+
+/* "Tickets on sale now" over the NFP 2 wordmark */
+.meta--live { color: var(--green-bright); font-weight: 700; }
+
+/* Once the burger takes over, the header ticket button stays out instead of
+   moving into the menu. It sits on the left, opposite the burger, so the
+   centred mark stays clear and the bar balances. */
+@media (max-width: 1320px) {
+  .nav-right .btn--tickets {
+    display: inline-flex;
+    position: absolute;
+    left: var(--gutter);
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 10px 14px;
+  }
+}
+/* the smallest phones: "Tickets" alone, so it never meets the mark */
+@media (max-width: 400px) { .btn--tickets .tk-buy { display: none; } }
 
 /* poster on one side, content on the other */
 .feature {
@@ -1812,6 +1833,9 @@ html.tk-open { overflow: hidden; }
 }
 .poster:hover { border-color: var(--green); }
 .poster img { width: 100%; height: auto; aspect-ratio: 4 / 5; }
+/* a 9:16 story-format poster: keep it from towering over the words beside it */
+.poster--tall { max-width: 360px; }
+.poster--tall img { aspect-ratio: 9 / 16; }
 
 /* every fight poster for a card, one row under the bouts */
 .poster-strip {

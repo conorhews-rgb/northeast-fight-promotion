@@ -13,7 +13,7 @@
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/BarlowCondensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=3686d3b7fa">
+<link rel="stylesheet" href="assets/css/site.css?v=a308cc2b89">
 </head>
 <body>
 
@@ -38,7 +38,7 @@
     </a>
 
     <div class="nav-right">
-      <a class="btn btn--sm" href="#notify">Get Notified</a>
+      <a class="btn btn--sm btn--tickets" href="https://northeastfightpromotions.ticketspice.com/northeast-fight-promotion-2" data-tickets><span><span class="tk-buy">Buy </span>Tickets</span></a>
       <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
         <span></span><span></span><span></span>
       </button>
@@ -60,7 +60,8 @@
     <li><a href="contact.html"><span class="n">09</span> Contact</a></li>
   </ul>
   <div class="m-foot">
-    <a class="btn btn--sm" href="#notify">Get Notified</a>
+    <a class="btn btn--sm" href="https://northeastfightpromotions.ticketspice.com/northeast-fight-promotion-2" data-tickets>Buy Tickets</a>
+    <a class="btn btn--sm btn--ghost" href="#notify">Get Notified</a>
     <a class="btn btn--sm btn--ghost" href="contact.html#sponsor">Sponsor Us</a>
   </div>
 </div>
@@ -90,13 +91,13 @@
     <div data-panel="upcoming">
       <article class="event-row" data-reveal>
         <div class="event-art">
-          <span class="tag flag">Announced</span>
+          <span class="tag flag">On sale now</span>
           <img src="assets/img/nfp-logo.png" alt="Northeast Fight Promotion 2">
         </div>
 
         <div class="event-info">
           <h3>NFP 2</h3>
-          <p class="when">Sat, Mar 27 2027 <i>/</i> Tickets on sale soon</p>
+          <p class="when">Sat, Mar 27 2027 <i>/</i> Tickets on sale now</p>
           <p class="venue">
             Sheraton Hotel<br>
             Nashua, NH
@@ -104,8 +105,8 @@
         </div>
 
         <div class="event-actions">
-          <a class="btn btn--sm" href="fight-for-us.html#apply">Apply to fight</a>
-          <a class="btn btn--sm btn--ghost" href="#notify">Ticket alerts</a>
+          <a class="btn btn--sm" href="https://northeastfightpromotions.ticketspice.com/northeast-fight-promotion-2" data-tickets>Buy tickets</a>
+          <a class="btn btn--sm btn--ghost" href="fight-for-us.html#apply">Apply to fight</a>
         </div>
       </article>
 
@@ -240,6 +241,10 @@
   </a>
 </div>
 
+        <p class="card-next-note">
+          Supporting a fighter? Enter their ticket code in the Coupon Code box at checkout
+          so they get the credit. <a class="green" href="https://northeastfightpromotions.ticketspice.com/northeast-fight-promotion-2" data-tickets>Buy tickets</a>
+        </p>
         <p class="card-next-note">
           More fights go up here as they are signed. Fight of the Night pays $2,000,
           $1,000 to each fighter, and Performance of the Night pays $1,000. Amateurs and pros
@@ -614,8 +619,8 @@
       <div class="acc-item">
         <button class="acc-q" type="button">When is the next card?<span class="pm"></span></button>
         <div class="acc-a"><div>
-          NFP 2 is Saturday March 27 at the Sheraton Hotel in Nashua. Tickets go on sale
-          soon, and the notification list gets the link before it goes public.
+          NFP 2 is Saturday March 27 at the Sheraton Hotel in Nashua, and tickets are on
+          sale now. <a class="green" href="https://northeastfightpromotions.ticketspice.com/northeast-fight-promotion-2" data-tickets>Buy tickets</a>
         </div></div>
       </div>
       <div class="acc-item">
@@ -635,15 +640,16 @@
       <div class="acc-item">
         <button class="acc-q" type="button">Is it all ages?<span class="pm"></span></button>
         <div class="acc-a"><div>
-          The age policy depends on the venue and its licensing. We will publish the exact
-          policy with the on sale announcement for each show.
+          The age policy depends on the venue and its licensing. If you are bringing kids,
+          <a class="green" href="contact.html">get in touch</a> before you buy and we will
+          tell you the policy for NFP 2.
         </div></div>
       </div>
       <div class="acc-item">
         <button class="acc-q" type="button">Can my gym buy a block of seats?<span class="pm"></span></button>
         <div class="acc-a"><div>
           Yes. Group and corner allocations are available for gyms with fighters on the card.
-          <a class="green" href="contact.html">Get in touch</a> and we will sort it before general on sale.
+          <a class="green" href="contact.html">Get in touch</a> and we will sort it.
         </div></div>
       </div>
     </div>
@@ -667,10 +673,9 @@
       <button class="btn" type="submit">Notify me</button>
       <div class="form-success" role="status">You are on the list.</div>
     </form>
-    <p class="form-note" data-reveal>NFP 2 is Saturday March 27 at the Sheraton Hotel in Nashua. Ticket news comes here first.</p>
+    <p class="form-note" data-reveal>NFP 2 is Saturday March 27 at the Sheraton Hotel in Nashua. <a class="green" href="https://northeastfightpromotions.ticketspice.com/northeast-fight-promotion-2" data-tickets>Tickets are on sale now</a>.</p>
   </div>
 </section>
-
 
 <!-- ===================== TICKET OVERLAY =====================
      Hosts the TicketSpice page in a dialog so nobody leaves the site.
@@ -682,7 +687,7 @@
   <div class="tk-panel" role="dialog" aria-modal="true" aria-labelledby="tk-title">
     <div class="tk-head">
       <div>
-        <p class="tk-eyebrow">NFP 1</p>
+        <p class="tk-eyebrow">NFP 2</p>
         <h2 id="tk-title">Buy tickets</h2>
       </div>
       <button class="tk-close" type="button" data-tk-close aria-label="Close tickets">
@@ -694,16 +699,15 @@
       <!-- src is set on open, so the third party page is never requested
            until somebody actually asks for it -->
       <iframe class="tk-frame" title="Ticket purchase"
-              data-src="https://northeastfightpromotions.ticketspice.com/northeast-fight-promotion-1" allow="payment"></iframe>
+              data-src="https://northeastfightpromotions.ticketspice.com/northeast-fight-promotion-2" allow="payment"></iframe>
     </div>
 
     <p class="tk-foot">
       Not loading?
-      <a href="https://northeastfightpromotions.ticketspice.com/northeast-fight-promotion-1" target="_blank" rel="noopener">Open the ticket page in a new tab</a>
+      <a href="https://northeastfightpromotions.ticketspice.com/northeast-fight-promotion-2" target="_blank" rel="noopener">Open the ticket page in a new tab</a>
     </p>
   </div>
 </div>
-
 </main>
 
 <!-- ===================== FOOTER ===================== -->
