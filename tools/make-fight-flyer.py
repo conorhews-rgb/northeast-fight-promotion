@@ -69,6 +69,12 @@ FIGHTS = {
         dict(first="JHOSTIN", last="COREAS\nLANDAVERDE", gym="ZICHELLE MMA", code="COREAS", img="nfp2-jhostin-coreas-landaverde.webp",
              eye=228.5, cx=411.1, scale=0.472, contrast=1.06, bright=0.93, sat=0.86, tint=(1.0, 1.0, 1.0)),   # phone flash: toned down to sit with Grondin
     ]),
+    "freni-lefsyk": dict(bout=("AMATEUR ", "MMA"), detail=("175 LBS",), fighters=[
+        dict(first="CRAIG", last="FRENI", gym="GATE CITY MMA", code="FRENI", img="nfp2-craig-freni.webp",
+             eye=118.7, cx=209.5, scale=0.97, contrast=1.06, bright=0.92, sat=0.88, tint=(0.98, 1.0, 1.03)),   # phone flash: toned down and cooled to sit with Lefsyk
+        dict(first="SAWYER", last="LEFSYK", gym="ZICHELLE MMA", code="LEFSYK", img="nfp2-sawyer-lefsyk.webp",
+             eye=254.0, cx=414.2, scale=0.525, contrast=1.04, bright=0.95, sat=0.90, tint=(1.0, 1.0, 1.0)),
+    ]),
 }
 BOUT, DETAIL, FIGHTERS = FIGHTS[FIGHT]["bout"], FIGHTS[FIGHT]["detail"], FIGHTS[FIGHT]["fighters"]
 TITLE = FIGHTS[FIGHT].get("title", False)
