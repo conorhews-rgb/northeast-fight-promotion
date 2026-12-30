@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Render the NFP 2 cover photo for the Facebook page, 2050x900.
 
-Facebook shows one cover two ways: a computer trims the top and bottom, a
-phone trims the sides. The layout is drawn on a 1640x720 grid (times S) and
-everything that matters sits in the middle 1280x608, which both keep. The
-page's profile picture covers the lower left corner, so no lettering goes there.
+Facebook shows one cover two ways. The layout is drawn on a 1640x720 grid
+(times S). A computer keeps y 56 to 664, with the profile picture over the lower
+left corner. A phone keeps x 281 to 1360, down to y 661, with the profile picture
+dead centre: a circle at (820, 598), radius 211, so its top is y 387 (measured
+off the page on an iPhone, Dec 2026). So the lockup stays above y 365, and the
+sponsors split into a pair either side of the circle.
 
 The two title fights stand either side of the lockup, red corner left and blue
 right as on their flyers, over the Sheraton at night. Kim and Cetoute are cut
@@ -38,15 +40,15 @@ CX = W / 2
 def versa(px): return ImageFont.truetype(VERSA, u(px))
 
 # Back pair first, so the front pair overlaps them. eye / cx / scale as in make-fight-flyer.py.
-EYE_Y, SIZE = 214, 0.90
+EYE_Y, SIZE = 218, 0.84
 FIGHTERS = [
-    dict(img="nfp2-ronald-skelli.webp", x=260, dy=-6, eye=151.3, cx=256.0, scale=0.705, k=0.95, contrast=1.16, bright=0.84, sat=0.90, tint=(1.04, 0.97, 1.0)),
-    dict(img="nfp2-joe-movessian.webp", x=1356, dy=-6, eye=227.2, cx=275.9, scale=0.648, k=0.95, contrast=1.12, bright=0.86, sat=0.94, tint=(1.0, 1.0, 1.0)),
-    dict(img="nfp2-armani-kim.webp", x=450, dy=6, eye=118.1, cx=236.1, scale=1.0, k=1.0, contrast=1.0, bright=1.04, sat=1.0, tint=(1.0, 1.0, 1.0)),
-    dict(img="nfp2-jeff-cetoute.webp", x=1190, dy=6, eye=112.5, cx=240.2, scale=0.96, k=1.0, contrast=1.0, bright=1.08, sat=1.0, tint=(1.0, 1.0, 1.0)),
+    dict(img="nfp2-ronald-skelli.webp", x=350, dy=-8, eye=151.3, cx=256.0, scale=0.705, k=0.95, contrast=1.16, bright=0.84, sat=0.90, tint=(1.04, 0.97, 1.0)),
+    dict(img="nfp2-joe-movessian.webp", x=1290, dy=-8, eye=227.2, cx=275.9, scale=0.648, k=0.95, contrast=1.12, bright=0.86, sat=0.94, tint=(1.0, 1.0, 1.0)),
+    dict(img="nfp2-armani-kim.webp", x=522, dy=6, eye=118.1, cx=236.1, scale=1.0, k=1.0, contrast=1.0, bright=1.04, sat=1.0, tint=(1.0, 1.0, 1.0)),
+    dict(img="nfp2-jeff-cetoute.webp", x=1118, dy=6, eye=112.5, cx=240.2, scale=0.96, k=1.0, contrast=1.0, bright=1.08, sat=1.0, tint=(1.0, 1.0, 1.0)),
 ]
 FADE0, FADE1 = 455, 598                 # fighters dissolve at the waist
-HOTEL_S, TOWER_Y = 1.26, 128            # towers centred, tops at this y: the hotel sign falls behind the button
+HOTEL_S, TOWER_Y = 1.26, 156            # towers centred, tops at this y: the hotel sign shows under the lockup
 
 
 # ---------------------------------------------------------------- helpers
@@ -124,9 +126,9 @@ hotel = hotel.resize((round(hotel.width * k), round(hotel.height * k)), Image.LA
 hx, hy = round(CX - 655 * k), round(u(TOWER_Y) - 195 * k)
 canvas = Image.new("RGB", (W, H)); canvas.paste(hotel, (hx, hy))
 base = arr(canvas) * 1.12
-base *= (1 - 0.74 * radial(CX, 270, 560, 420, 0.6))[..., None]                          # quiet behind the lockup
-base *= (1 - 0.90 * radial(u(216), 306, 120, 90, 0.8))[..., None]                       # the street lamp beside Skelli
-base *= (1 - 0.97 * np.clip((yy - u(390)) / u(200), 0, 1))[..., None]            # ground sinks into black
+base *= (1 - 0.74 * radial(CX, 200, 560, 330, 0.6))[..., None]                          # quiet behind the lockup
+base *= (1 - 0.90 * radial(u(216), 306, 150, 110, 0.6))[..., None]                       # the street lamp at the left
+base *= (1 - 0.97 * np.clip((yy - u(430)) / u(170), 0, 1))[..., None]            # ground sinks into black
 base = screen(base, (30, 66, 38), radial(CX, 120, 760, 330, 1.6) * 0.75)               # green haze
 vig = np.sqrt(((xx - CX) / (W * .62)) ** 2 + ((yy - H / 2) / (H * .72)) ** 2)
 base *= (1 - 0.45 * np.clip((vig - 0.55) / 0.6, 0, 1) ** 1.4)[..., None]
@@ -152,7 +154,7 @@ for f in FIGHTERS:
 img = img_of(screen(arr(img), (22, 110, 38), radial(CX, 560, 620, 190, 1.6) * 0.34)).convert("RGBA")
 
 # ---------------------------------------------------------------- the lockup
-TITLE_PX, TITLE_Y = 158, 226
+TITLE_PX, TITLE_Y = 140, 176
 ft = ImageFont.truetype(ARIAL_BLACK, u(TITLE_PX)); track = -0.03 * u(TITLE_PX)
 runs = [("NF", ft), ("P 2", ft)]
 full, (white_m, green_m) = text_mask(runs, CX - width_of(runs, track) / 2, u(TITLE_Y), track)
@@ -162,11 +164,11 @@ img.alpha_composite(shadow(green_m, 0, 20, 0.34, (22, 194, 22)))
 img.alpha_composite(fill_with(white_m, (255, 255, 255), (206, 211, 208)))
 img.alpha_composite(fill_with(green_m, (58, 222, 58), (14, 152, 14)))
 img.alpha_composite(lit_edge(full, (255, 255, 255), 0.45))
-boxes = [full.getbbox(), put_text(img, "SATURDAY MARCH 27", 47, 292, WHITE),
-         put_text(img, "SHERATON HOTEL  |  NASHUA, NH", 28, 332, SOFT)]
+boxes = [full.getbbox(), put_text(img, "SATURDAY MARCH 27", 43, 230, WHITE),
+         put_text(img, "SHERATON HOTEL  |  NASHUA, NH", 26, 263, SOFT)]
 
-f_btn = versa(36); by0, bh = u(366), u(60)
-bw = width_of([(CTA, f_btn)]) + 2 * u(30)
+f_btn = versa(33); by0, bh = u(279), u(51)
+bw = width_of([(CTA, f_btn)]) + 2 * u(24)
 box = (round(CX - bw / 2), by0, round(CX + bw / 2), by0 + bh)
 pm = Image.new("L", (W, H), 0); ImageDraw.Draw(pm).rounded_rectangle(box, round(bh * 0.13), fill=255)
 img.alpha_composite(shadow(pm, 0, 22, 0.30, (22, 194, 22))); img.alpha_composite(shadow(pm, 7, 10, 0.75))
@@ -175,23 +177,29 @@ img.alpha_composite(lit_edge(pm, (190, 255, 190), 0.40))
 tm, _ = text_mask([(CTA, f_btn)], CX - width_of([(CTA, f_btn)]) / 2, by0 + bh / 2 + cap(f_btn) / 2)
 press = Image.new("RGBA", (W, H), (120, 240, 120, 0)); press.putalpha(ImageChops.offset(tm, 0, 2).point(lambda v: int(v * 0.35)))
 img.alpha_composite(press); img.alpha_composite(fill_with(tm, (6, 30, 8), (3, 22, 5)))
-boxes += [box, put_text(img, "NFPFIGHTS.COM", 30, 470, WHITE)]
+boxes += [box, put_text(img, "NFPFIGHTS.COM", 28, 364, WHITE)]
 
-sponsors_mod.GAP = 18                   # tighter than on a poster: the row stays clear of the phone's profile picture
-sponsors, _, _ = sponsors_mod.sponsor_row(W, H, u(612), 0.60 * S)
-img.alpha_composite(sponsors); boxes.append(sponsors.getbbox())
+ALL, sponsors_mod.GAP = sponsors_mod.SPONSORS, 18
+for pair, cx in ((ALL[:2], 478), (ALL[2:], 1196)):      # a pair either side of the phone's profile picture
+    sponsors_mod.SPONSORS = pair
+    row, _, _ = sponsors_mod.sponsor_row(W, H, u(612), 0.60 * S)
+    row = ImageChops.offset(row, u(cx) - W // 2, 0)
+    img.alpha_composite(row); boxes.append(row.getbbox())
 
 final = img_of(arr(img) + np.random.default_rng(27).normal(0, 0.010, (H, W, 1)).astype(np.float32))
 final.save(out, optimize=True)
-safe = (u(180), u(56), W - u(180), H - u(56))
-over = [b for b in boxes if b[0] < safe[0] or b[1] < safe[1] or b[2] > safe[2] or b[3] > safe[3]]
-print("wrote", out, final.size, "| lettering outside the safe area:", over or "none")
+def hidden(b):                          # trimmed by a computer or a phone, or under the phone's profile picture
+    x0, y0, x1, y1 = (v / S for v in b)
+    near = np.hypot(min(max(820, x0), x1) - 820, min(max(598, y0), y1) - 598)
+    return x0 < 281 or y0 < 56 or x1 > 1360 or y1 > 661 or near < 211
+print("wrote", out, final.size, "| lettering hidden on Facebook:", [b for b in boxes if hidden(b)] or "none")
 
-if opt("check"):                        # what a computer and a phone show, with the profile picture's corner
+if opt("check"):                        # what a computer and a phone show, with the profile picture in place
     desk = final.crop((0, u(56), W, H - u(56))).resize((940, 348), Image.LANCZOS)
-    ph = final.crop((u(180), 0, W - u(180), H)).resize((390, 219), Image.LANCZOS)
-    sheet = Image.new("RGB", (1390, 440), (240, 242, 245)); sheet.paste(desk, (15, 15)); sheet.paste(ph, (980, 15))
+    ph = final.crop((u(281), u(14), u(1360), u(661))).resize((660, 396), Image.LANCZOS); q = 660 / 1079
+    sheet = Image.new("RGB", (1660, 580), (240, 242, 245)); sheet.paste(desk, (15, 15)); sheet.paste(ph, (980, 15))
     d = ImageDraw.Draw(sheet)
     d.ellipse((45, 330, 45 + 176, 330 + 176), fill=(200, 200, 205), outline=(255, 255, 255), width=5)
-    d.ellipse((995, 175, 995 + 104, 175 + 104), fill=(200, 200, 205), outline=(255, 255, 255), width=4)
+    cx, cy, rad = 980 + 539 * q, 15 + 584 * q, 211 * q
+    d.ellipse((cx - rad, cy - rad, cx + rad, cy + rad), fill=(200, 200, 205), outline=(255, 255, 255), width=6)
     sheet.save(opt("check"))
