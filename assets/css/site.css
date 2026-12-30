@@ -411,7 +411,7 @@ p:last-child { margin-bottom: 0; }
   transition: transform 0.45s var(--ease), opacity 0.2s var(--ease), visibility 0s;
 }
 .mobile-menu li { border-bottom: 1px solid var(--line-soft); }
-.mobile-menu a {
+.mobile-menu li a {
   display: flex;
   align-items: baseline;
   gap: 14px;
@@ -423,8 +423,8 @@ p:last-child { margin-bottom: 0; }
   line-height: 1;
   transition: color 0.22s var(--ease), padding-left 0.25s var(--ease);
 }
-.mobile-menu a:hover { color: var(--green-bright); padding-left: 8px; }
-.mobile-menu a .n {
+.mobile-menu li a:hover { color: var(--green-bright); padding-left: 8px; }
+.mobile-menu li a .n {
   font-size: 0.82rem;
   letter-spacing: 0.08em;
   color: var(--green);
