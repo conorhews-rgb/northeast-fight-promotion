@@ -25,6 +25,7 @@ python3 ~/northeast-fight-promotion/build.py
 | The "Be first to know" band | `src/partials/notify.html` |
 | NFP 2 confirmed fights (home and events) | `src/partials/nfp2-card.html` |
 | Fight night bonus amounts | `src/partials/bonuses.html` |
+| Sponsors page | `src/pages/sponsors.html` (poster row: `tools/sponsor_row.py`) |
 | NFP 1 results | `tools/make-fight-card.py` (writes `src/partials/fight-card.html`) |
 | Fighter head squares | `tools/make-fighter-headshots.py` |
 | `<head>`, meta tags, SEO | `src/partials/head.html` |

@@ -1675,6 +1675,60 @@ html.tk-open { overflow: hidden; }
 .champ-won span { color: #fff; margin-right: 8px; }
 
 /* =========================================================
+   SPONSORS one card per business: white logo on black, then who
+   they are and a link to their site
+   ========================================================= */
+.sponsors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 24px);
+}
+@media (max-width: 760px) { .sponsors { grid-template-columns: minmax(0, 1fr); } }
+
+.sponsor {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel-2);
+  border-top: 4px solid var(--green);
+}
+.sponsor-logo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 8;
+  background: #050605;
+  border: 1px solid var(--line-soft);
+  border-top: 0;
+}
+/* --w is set per logo so a round badge and a long wordmark read the same size */
+.sponsor-logo img {
+  width: var(--w, 50%);
+  height: auto;
+  opacity: 0.94;
+  transition: transform 0.4s var(--ease), opacity 0.25s var(--ease);
+}
+a.sponsor-logo:hover img { transform: scale(1.03); opacity: 1; }
+.sponsor-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(18px, 2.4vw, 30px);
+}
+.sponsor-what {
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--green-bright);
+}
+.sponsor-what .sep { color: var(--muted-2); margin: 0 6px; }
+.sponsor h2 { margin: 0 0 10px; font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
+.sponsor-body > p:not(.sponsor-what) { margin: 0 0 18px; color: var(--muted); }
+.sponsor-body .link-x { margin-top: auto; }
+
+/* =========================================================
    FIGHT PHOTOS one card per gallery set, opens on Pixieset
    ========================================================= */
 .section-head .meta { margin: 10px 0 0; }
